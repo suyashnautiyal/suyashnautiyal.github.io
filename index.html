@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suyash Nautiyal | Full Stack Developer</title>
+<meta name="description" content="Suyash Nautiyal: full-stack developer working with React, Node.js, FastAPI and LLM agents. Open to backend and full-stack roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F7FA;
+    --surface: #FFFFFF;
+    --ink: #17212B;
+    --muted: #586472;
+    --line: #DCE3EA;
+    --accent: #0B5E8A;
+    --accent-soft: #E1EEF5;
+    --code-bg: #12324A;
+    --code-ink: #D9E8F2;
+    --code-key: #8CC8EC;
+    --code-str: #B9E3B0;
+    --code-num: #F2C98A;
+    --head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0F1A24;
+      --surface: #152331;
+      --ink: #E6EDF3;
+      --muted: #9AA8B6;
+      --line: #24384A;
+      --accent: #6BB8E3;
+      --accent-soft: #19354A;
+      --code-bg: #0A1520;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 17px/1.65 var(--body);
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font: 700 20px var(--head); color: var(--ink); text-decoration: none; }
+  nav { display: flex; gap: 24px; }
+  nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; }
+  nav a:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding: 88px 0 72px; }
+  .hero h1 { font: 700 clamp(40px, 6vw, 64px)/1.05 var(--head); margin: 0 0 16px; letter-spacing: -0.02em; }
+  .hero .role { font: 500 22px/1.4 var(--head); color: var(--accent); margin: 0 0 20px; }
+  .hero p.lead { color: var(--muted); max-width: 34em; margin: 0 0 32px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1.5px solid var(--accent); }
+  .btn.primary { background: var(--accent); color: var(--surface); }
+  .btn.ghost { color: var(--accent); background: transparent; }
+  .btn:hover { filter: brightness(1.08); }
+
+  .api { background: var(--code-bg); color: var(--code-ink); border-radius: 14px; padding: 22px 24px 26px; font: 400 14px/1.75 var(--mono); overflow-x: auto; box-shadow: 0 24px 48px -28px rgba(11, 94, 138, .55); }
+  .api .req { color: var(--code-key); margin-bottom: 4px; }
+  .api .status { color: var(--code-str); margin-bottom: 14px; }
+  .api .k { color: var(--code-key); }
+  .api .s { color: var(--code-str); }
+  .api .n { color: var(--code-num); }
+  .api .line { white-space: pre; opacity: 0; animation: show .35s ease forwards; }
+  @keyframes show { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .api .line { animation: none; opacity: 1; } html { scroll-behavior: auto; } }
+
+  /* Sections */
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font: 700 32px/1.2 var(--head); margin: 0 0 32px; letter-spacing: -0.01em; }
+  h3 { font: 700 21px/1.3 var(--head); margin: 0; }
+  .meta { color: var(--muted); font-size: 15px; }
+  ul.points { margin: 16px 0 0; padding-left: 20px; max-width: 46em; }
+  ul.points li { margin-bottom: 8px; }
+  ul.points strong { color: var(--ink); }
+
+  .job-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+
+  /* Projects */
+  .feature { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 32px; margin-bottom: 24px; }
+  .feature h3 { font-size: 26px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .tags li { background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 999px; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 20px 0 4px; font-size: 14px; color: var(--muted); }
+  .flow span { border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; background: var(--bg); color: var(--ink); }
+  .proj-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .proj { padding: 24px 0 0; border-top: 3px solid var(--accent); }
+  .proj p { margin: 10px 0 0; color: var(--muted); }
+  .links { margin-top: 16px; display: flex; gap: 18px; font-weight: 600; font-size: 15px; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: 180px 1fr; gap: 14px 24px; max-width: 860px; }
+  .skills dt { font-weight: 600; }
+  .skills dd { margin: 0; color: var(--muted); }
+
+  .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .edu p { margin: 6px 0 0; color: var(--muted); }
+
+  /* Contact */
+  .contact { text-align: left; }
+  .contact p { color: var(--muted); max-width: 36em; margin: 0 0 28px; }
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; padding: 56px 0 48px; gap: 36px; }
+    .proj-row, .edu { grid-template-columns: 1fr; }
+    .skills { grid-template-columns: 1fr; gap: 4px; }
+    .skills dd { margin-bottom: 12px; }
+    nav { gap: 16px; }
+    nav a.hide-sm { display: none; }
+    .feature { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Suyash Nautiyal</a>
+    <nav aria-label="Main">
+      <a href="#experience" class="hide-sm">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills" class="hide-sm">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <div class="hero">
+      <div>
+        <h1>Suyash Nautiyal</h1>
+        <p class="role">Full stack developer: React, Node.js, FastAPI</p>
+        <p class="lead">I build web apps end to end, from responsive React interfaces to the REST APIs behind them, and AI agents that turn messy text into structured data. Based in Gurugram and open to backend or full-stack roles.</p>
+        <div class="actions">
+          <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener">View resume</a>
+          <a class="btn ghost" href="mailto:suyashnautiyal96340@gmail.com">Email me</a>
+        </div>
+      </div>
+
+      <div class="api" aria-label="A sample API response describing Suyash">
+        <div class="line req" style="animation-delay:.1s">GET /api/developer/suyash</div>
+        <div class="line status" style="animation-delay:.3s">200 OK</div>
+        <div class="line" style="animation-delay:.5s">{</div>
+        <div class="line" style="animation-delay:.65s">  <span class="k">"role"</span>: <span class="s">"Full Stack Developer"</span>,</div>
+        <div class="line" style="animation-delay:.8s">  <span class="k">"experience_months"</span>: <span class="n">14</span>,</div>
+        <div class="line" style="animation-delay:.95s">  <span class="k">"backend"</span>: [<span class="s">"Node.js"</span>, <span class="s">"Express"</span>, <span class="s">"FastAPI"</span>],</div>
+        <div class="line" style="animation-delay:1.1s">  <span class="k">"frontend"</span>: [<span class="s">"React"</span>, <span class="s">"Redux Toolkit"</span>],</div>
+        <div class="line" style="animation-delay:1.25s">  <span class="k">"ai"</span>: [<span class="s">"LangGraph"</span>, <span class="s">"LLM APIs"</span>],</div>
+        <div class="line" style="animation-delay:1.4s">  <span class="k">"education"</span>: <span class="s">"M.Tech CSE"</span>,</div>
+        <div class="line" style="animation-delay:1.55s">  <span class="k">"open_to_work"</span>: <span class="n">true</span></div>
+        <div class="line" style="animation-delay:1.7s">}</div>
+      </div>
+    </div>
+
+  </div>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <div class="job-head">
+        <h3>Full Stack Developer at <a href="https://coloredcow.com/" target="_blank" rel="noopener">ColoredCow</a></h3>
+        <span class="meta">May 2023 to Jul 2024 &middot; Intern, then full-time</span>
+      </div>
+      <ul class="points">
+        <li>Redesigned an NGO client's donation website with clearer navigation and sign-up buttons, increasing donation-page visits by <strong>25%</strong></li>
+        <li>Built <strong>8+ REST APIs</strong> in Node.js/Express for donor sign-ups, contact forms and site content, with input validation and error handling</li>
+        <li>Sped up slow API responses by <strong>40%</strong> by adding pagination and optimising database queries</li>
+        <li>Made all <strong>15+ pages</strong> work smoothly on mobile, reducing the number of mobile visitors who left right away by <strong>20%</strong></li>
+        <li>Built a set of <strong>20+ reusable components</strong> that helped the team ship new pages <strong>30% faster</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+
+      <article class="feature">
+        <h3>AI-powered complaint management system</h3>
+        <ul class="tags"><li>React</li><li>Redux Toolkit</li><li>FastAPI</li><li>LangGraph</li><li>Groq LLM</li></ul>
+        <p>A full-stack system for pharmaceutical manufacturing complaints. Staff describe a complaint in plain language or upload a PDF, TXT or EML file, and an AI agent fills in the complaint form for them, cutting logging time from about 10 minutes to under 1.</p>
+        <div class="flow" aria-label="How the agent works">
+          <span>Read complaint</span> &rarr; <span>Classify intent</span> &rarr; <span>Extract 10+ fields</span> &rarr; <span>Assess risk</span> &rarr; <span>Draft reply</span>
+        </div>
+        <div class="links"><a href="https://github.com/suyashnautiyal/Complaint-system" target="_blank" rel="noopener">Source code on GitHub</a></div>
+      </article>
+
+      <div class="proj-row">
+        <article class="proj">
+          <h3>Bookmark Manager Pro</h3>
+          <ul class="tags"><li>Node.js</li><li>Express</li><li>MongoDB</li><li>React</li></ul>
+          <p>12 REST endpoints with input validation, rate limiting, JWT authentication and CORS, plus a React front end with real-time search, category filters and tags.</p>
+        </article>
+        <article class="proj">
+          <h3>Resona, a SaaS landing page</h3>
+          <ul class="tags"><li>React</li><li>Vite</li><li>Tailwind CSS</li></ul>
+          <p>Responsive landing page with a scroll-spy navbar, monthly/yearly pricing toggle and a validated demo form. Scores 95+ on Google Lighthouse performance.</p>
+          <div class="links"><a href="https://resona-chi.vercel.app" target="_blank" rel="noopener">Live demo</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Backend</dt><dd>Node.js, Express.js, Python, FastAPI, Pydantic, REST API design, JWT, CORS, rate limiting, MVC</dd>
+        <dt>Frontend</dt><dd>React.js, Redux Toolkit, Context API, Vite, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS</dd>
+        <dt>Database</dt><dd>MongoDB</dd>
+        <dt>AI</dt><dd>LangGraph, LLM APIs (Groq), prompt engineering, structured extraction</dd>
+        <dt>Tools</dt><dd>Git, GitHub, Fetch/Axios, responsive design, debugging, performance optimisation</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <h2>Education and research</h2>
+      <div class="edu">
+        <div>
+          <h3>M.Tech, Computer Science &amp; Engineering</h3>
+          <p>Uttaranchal University, Dehradun, 2024 to 2026</p>
+          <h3 style="margin-top:20px">B.Tech, Computer Science</h3>
+          <p>THDC Institute of Hydropower Engineering &amp; Technology, 2019 to 2023</p>
+        </div>
+        <div>
+          <h3>IEEE publication</h3>
+          <p>Hybrid supervised-unsupervised ML framework for emotion detection from text using TF-IDF and clustering. IEEE IBI 2026, Tunis.</p>
+          <div class="links"><a href="https://doi.org/10.1109/IBI68858.2026.11604081" target="_blank" rel="noopener">Read the paper</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Let's talk</h2>
+      <p>I'm looking for backend or full-stack developer roles. The fastest way to reach me is email or phone.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:suyashnautiyal96340@gmail.com">suyashnautiyal96340@gmail.com</a>
+        <a class="btn ghost" href="tel:+919634069251">+91 96340 69251</a>
+        <a class="btn ghost" href="https://github.com/suyashnautiyal" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Suyash Nautiyal, Gurugram, Haryana</div>
+</footer>
+
+</body>
+</html>
